@@ -43,7 +43,19 @@ elif command -v pacman >/dev/null && ! command -v apt-get >/dev/null &&
   fi
   printf 'Running kernel: %s; headers candidate: %s\n' "$kernel" "$headers"
 else
-  printf 'Unsupported package-manager setup on %s. Nothing was changed.\n' "${PRETTY_NAME:-this system}" >&2
+  {
+    printf 'Unsupported package-manager setup on %s (kernel %s).\n' "${PRETTY_NAME:-this system}" "$(uname -r)"
+    printf 'The installer expects Ubuntu 24.04 with APT, or pacman without apt-get, dnf or yum on PATH.\n'
+    if ! command -v pacman >/dev/null; then
+      printf 'Pacman check failed: pacman was not found on PATH.\n'
+    fi
+    for manager in apt-get dnf yum; do
+      if command -v "$manager" >/dev/null; then
+        printf 'Pacman check failed: %s was found on PATH. The upstream installer checks for it before pacman.\n' "$manager"
+      fi
+    done
+    printf 'Nothing was changed. You can rerun this check and share the output above.\n'
+  } >&2
   exit 1
 fi
 
