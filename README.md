@@ -14,6 +14,8 @@ On BigLinux in QEMU, DKMS built the driver for `7.3.4-3-MANJARO`, and the module
 
 The pacman path is experimental. The wrapper reads the running kernel's package name from `pkgbase` and checks whether its `-headers` package is available before requesting sudo. Package availability does not guarantee a version match. The upstream installer test-builds against the running kernel. If matching headers are unavailable, boot a kernel with matching headers before retrying. The wrapper does not refresh pacman's database or upgrade the system.
 
+On BigLinux, Manjaro and Arch-based systems, the wrapper adjusts the fetched installer to use `pacman` even if another package manager is present. This adjustment happens locally after the pinned upstream commit is verified and before the install prompt.
+
 ## Is this your dongle?
 
 The tested dongle was labeled **AX900+BT5.4 Wireless USB Adapter**, with `TA-2024/1544` on the box.
